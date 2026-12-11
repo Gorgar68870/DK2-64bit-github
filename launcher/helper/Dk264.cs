@@ -56,7 +56,7 @@ static class Dk264
                 string why;
                 if (l.Contains(" absent")) why = "Flame is missing.";
                 else if (l.Contains("illisible")) why = "Flame cannot be read, your antivirus is probably blocking it.";
-                else if (l.Contains("zone ")) why = "another program loaded into the game takes the memory Flame needs (an overlay, a recording tool or an antivirus).";
+                else if (l.Contains("zone ")) why = "the memory it needs is already in use.";
                 else if (l.Contains("desactive")) why = "Flame was turned off (DK2_64_FLAME=0).";
                 else if (l.Contains("build")) why = "the game files are damaged.";
                 else why = l;
@@ -211,7 +211,7 @@ static class Dk264
         string engineLog = Path.Combine(gameDir, "DK2-64.log");
         long logStart = 0;
         try { File.Delete(engineLog); } catch (Exception e) { Launcher.Log("engine log: " + e.Message); }
-        using (var p = Process.Start(psi))
+        using (var p = ZoneStart.Start(psi))
         {
             if (p == null) throw new Exception(exe + " did not start");
             try { p.PriorityClass = ProcessPriorityClass.AboveNormal; }
